@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Catcher — video &amp; foto dari link</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<main class="page">
+  <header class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+    </span>
+    <span>Frame Catcher</span>
+  </header>
+
+  <section class="hero">
+    <h1>Tempel link, tangkap videonya<br><em>dan semua foto di dalamnya.</em></h1>
+    <p class="sub">Satu atau banyak link sekaligus. Pisahkan dengan Enter atau spasi.</p>
+
+    <form id="form" class="search glass" autocomplete="off">
+      <textarea id="links" rows="1" spellcheck="false" aria-label="Link video"
+                placeholder="https://www.bilibili.com/video/…"></textarea>
+      <button id="btn-detect" class="btn primary" type="submit">Detect</button>
+    </form>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <p id="srv" class="srv" hidden></p>
+  </section>
+
+  <nav id="tabs" class="tabs" aria-label="Pilih link" hidden></nav>
+  <section id="list" class="list" aria-label="Hasil deteksi"></section>
+
+  <section id="photos" class="glass panel" hidden aria-labelledby="ph-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="ph-title">Foto dari video</h2>
+        <p class="muted">Gambar-gambar di dalam setiap video dideteksi, <b>border hitam dihapus</b>, lalu dikemas dalam satu ZIP.
+          Video yang belum diunduh akan diunduh otomatis.</p>
+      </div>
+      <button id="btn-photos" class="btn primary big" type="button">Download semua foto (ZIP)</button>
+    </div>
+
+    <details class="adv">
+      <summary>Pengaturan</summary>
+      <div class="adv-body">
+        <label class="field"><span>Format gambar</span>
+          <select id="opt-fmt"><option value="png">PNG (tanpa kompresi)</option><option value="jpg">JPG (kualitas maksimal)</option><option value="webp">WEBP (lossless)</option></select>
+        </label>
+        <label class="field"><span>Toleransi perbedaan gambar: <b id="tol-val">6</b></span>
+          <input id="opt-tol" type="range" min="1" max="30" step="0.5" value="6">
+          <small class="muted">Naikkan bila satu foto terpecah jadi beberapa; turunkan bila dua foto mirip tergabung.</small>
+        </label>
+      </div>
+    </details>
+
+    <div id="ph-progress" class="bar" hidden><i id="ph-fill"></i></div>
+    <p id="ph-msg" class="msg"></p>
+    <div id="gallery"></div>
+  </section>
+
+  <footer class="foot">Gunakan hanya untuk video milik Anda atau yang diizinkan untuk diunduh. Patuhi ketentuan situs sumber dan hak cipta.</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
